@@ -4,7 +4,7 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node netlify/functions.up"
+    "start": "node netlify/functions/upload.js"
   },
   "dependencies": {
     "express": "^4.18.2",
