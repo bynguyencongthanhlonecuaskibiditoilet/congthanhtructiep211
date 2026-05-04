@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Upload Netlify</h2>
+
+<input type="file" id="file">
+<button onclick="upload()">Upload</button>
+
+<p id="link"></p>
+
+<script>
+async function upload(){
+  let file = document.getElementById("file").files[0];
+
+  let formData = new FormData();
+  formData.append("file", file);
+
+  let res = await fetch("/.netlify/functions/upload", {
+    method: "POST",
+    body: formData
+  });
+
+  let data = await res.json();
+
+  document.getElementById("link").innerHTML =
+    `<a href="${data.url}" target="_blank">${data.url}</a>`;
+}
+</script>
+
+</body>
+</html>
